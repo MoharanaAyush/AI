@@ -1,27 +1,23 @@
-def minimax(depth,nodeIndex,isMax,values,height):
-    if depth==height:
-        return values[nodeIndex]
-    if isMax:
+def mm(d, i, mx, vals, h):
+    if d == h:
+        return vals[i]
+    if mx:
         return max(
-            minimax(depth+1,nodeIndex*2,False,values,height),
-            minimax(depth+1,nodeIndex*2+1,False,values,height)
+            mm(d+1, i*2, False, vals, h),
+            mm(d+1, i*2+1, False, vals, h)
         )
     else:
         return min(
-            minimax(depth+1,nodeIndex*2,True,values,height),
-            minimax(depth+1,nodeIndex*2+1,True,values,height)
-        )      
-height=int(input("Enter height of tree:"))
-n=2**height
-values=[]
-print("Enter",n,"leaf node values:")
-for i in range(n):
-    v=int(input())
-    values.append(v)
-player=input(("Enter starting player(max/min):"))
-if player=="max":
-    start=True
-else:
-    start=False
-result=minimax(0,0,start,values,height)
-print("Optimal Value is:",result)
+            mm(d+1, i*2, True, vals, h),
+            mm(d+1, i*2+1, True, vals, h)
+        )
+h = int(input("Enter tree height: "))
+n = 2**h
+vals = []
+print("Enter", n, "leaf values:")
+for _ in range(n):
+    vals.append(int(input()))
+p = input("Enter starting player (max/min): ")
+start = True if p == "max" else False
+res = mm(0, 0, start, vals, h)
+print("Optimal Value:", res)
