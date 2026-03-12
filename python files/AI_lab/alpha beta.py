@@ -1,35 +1,35 @@
-def alphabeta(depth,nodeIndex,alpha,beta,isMax,values,height):
-    if depth==height:
-        return values[nodeIndex]
+def ab(d, idx, a, b, isMax, vals, h):
+    if d == h:
+        return vals[idx]
     if isMax:
-        best=-1000
+        best = -1000
         for i in range(2):
-            val=alphabeta(depth+1,nodeIndex*2+i,alpha,beta,False,values,height)
-            best=max(best,val)
-            alpha=max(alpha,best)
-            if beta<=alpha:
+            v = ab(d+1, idx*2+i, a, b, False, vals, h)
+            best = max(best, v)
+            a = max(a, best)
+            if b <= a:
                 break
         return best
     else:
-        best=1000
+        best = 1000
         for i in range(2):
-            val=alphabeta(depth+1,nodeIndex*2+i,alpha,beta,True,values,height)
-            best=min(best,val)
-            beta=min(beta,best)
-            if beta<=alpha:
+            v = ab(d+1, idx*2+i, a, b, True, vals, h)
+            best = min(best, v)
+            b = min(b, best)
+            if b <= a:
                 break
         return best
-height=int(input("Enter height of tree:"))
-n=2**height
-values=[]
-print("Enter",n,"leaf node values:")
+h = int(input("Enter height of tree: "))
+n = 2**h
+vals = []
+print("Enter", n, "leaf node values:")
 for i in range(n):
-    v=int(input())
-    values.append(v)
-player=input("Enter starting player(max/min):")
-if player=="max":
-    start=True
+    v = int(input())
+    vals.append(v)
+pl = input("Enter starting player(max/min): ")
+if pl == "max":
+    start = True
 else:
-    start=False
-result=alphabeta(0,0,-1000,1000,start,values,height)
-print("Optimal value is:",result)
+    start = False
+res = ab(0, 0, -1000, 1000, start, vals, h)
+print("Optimal value is:", res)
