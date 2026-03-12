@@ -1,0 +1,8 @@
+#include<stdio.h>
+int main(){
+    float side;
+    printf("enter the  value of side");
+    scanf("%f",&side);
+    printf("the value of area is=%f",side*side);
+    return 0;
+}
